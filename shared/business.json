@@ -18,58 +18,80 @@
   },
   "services": [
     {
-      "id": "landing-page",
-      "name": "Landing Page",
-      "price": 3000,
-      "summary": "One page, one message, one clear action.",
-      "description": "A landing page is a single screen of content dedicated to one offer, one announcement or one action. It keeps the visitor's attention in one place instead of spreading it across a whole site.",
+      "id": "section-redesign",
+      "name": "Section Redesign",
+      "price": 1111,
+      "summary": "Redesign one section of an existing website.",
+      "description": "Redesign exactly one existing website section, such as a hero, pricing or contact section.",
       "visual": "landing",
       "index": "01",
       "registrationFee": 500,
-      "wasPrice": 15000
+      "wasPrice": 1111
+    },
+    {
+      "id": "landing-page",
+      "name": "Landing Page Design",
+      "price": 7777,
+      "summary": "One page with up to 5 content sections, focused on one offer or action.",
+      "description": "Design or redesign one landing page with up to five content sections, focused on one offer or action.",
+      "visual": "landing",
+      "index": "02",
+      "registrationFee": 500,
+      "wasPrice": 7777
     },
     {
       "id": "one-page-website",
-      "name": "One-Page Website",
-      "price": 4000,
-      "summary": "A single scrolling page with every section you need.",
-      "description": "A one-page website keeps everything on a single scrolling page, organised into sections such as an introduction, services, pricing and contact. It suits businesses that want a complete overview in one place.",
+      "name": "One-Page Website Design",
+      "price": 15555,
+      "summary": "One scrolling page with up to 8 content sections.",
+      "description": "Design or redesign one scrolling website page with up to eight content sections presenting the business and its services.",
       "visual": "one-page",
-      "index": "02",
+      "index": "03",
       "registrationFee": 1000,
-      "wasPrice": 20000
+      "wasPrice": 15555
     },
     {
       "id": "multi-page-website",
-      "name": "Multi-Page Website",
-      "price": 10000,
-      "summary": "Separate pages with shared navigation, room to grow.",
-      "description": "A multi-page website spreads content across separate pages linked by a shared navigation. It works when different parts of your business need room of their own, or when your content keeps growing.",
+      "name": "Multi-Page Website Design",
+      "price": 19755,
+      "summary": "Up to 5 separate pages, with up to 6 content sections per page.",
+      "description": "Design or redesign up to five separate website pages, with up to six content sections per page.",
       "visual": "multi-page",
-      "index": "03",
+      "index": "04",
       "registrationFee": 3000,
-      "wasPrice": 50000
+      "wasPrice": 19755
+    },
+    {
+      "id": "web-app-design",
+      "name": "Web App Interface Design",
+      "price": 29999,
+      "summary": "Up to 5 distinct app screens; interface design only.",
+      "description": "Design or redesign up to five distinct app screens, such as a login, dashboard, profile, settings or form screen. Coding and app functionality are not included.",
+      "visual": "multi-page",
+      "index": "05",
+      "registrationFee": 5000,
+      "wasPrice": 29999
     }
   ],
   "offer": {
-    "enabled": true,
+    "enabled": false,
     "label": "80% off",
     "discountPercent": 80,
     "mode": "rolling",
     "cycleHours": 24,
     "cycleAnchor": "2026-01-01T00:00:00Z",
     "endsAt": "2026-11-07T06:41:23Z",
-    "note": "Introductory price \u2014 registration fee is charged separately and is non-refundable."
+    "note": "Design price plus a separate non-refundable registration fee."
   },
   "includes": {
-    "domain": "Free domain",
-    "hosting": "Free hosting",
-    "summary": "Free domain and free hosting are included with every package.",
-    "boundary": "Paid hosting plans and paid domains are not provided or set up \u2014 only free hosting and a free domain.",
+    "domain": "Desktop + mobile layouts",
+    "hosting": "One revision round",
+    "summary": "Every plan includes desktop and mobile layouts, one revision round, an editable design file and exported images or PDF.",
+    "boundary": "Design only: coding, publishing, domains, hosting, databases and functional app features are not included.",
     "items": [
-      "Free domain",
-      "Free hosting",
-      "No paid hosting or paid domain set up"
+      "Desktop + mobile layouts",
+      "One revision round",
+      "Design only — no coding or publishing"
     ]
   }
 }

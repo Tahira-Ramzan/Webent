@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { effectivePrice, formatPrice, site, whatsappLink } from '../config/site';
+import { whatsappLink } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { useParallaxLayers } from '../hooks/useMotion';
@@ -22,134 +22,23 @@ import { Faq, type FaqEntry } from '../components/Faq';
 import { ArrowUpRight, ArrowRight, CheckIcon, WhatsAppIcon } from '../components/Icons';
 
 const faqs: FaqEntry[] = [
-  {
-    question: 'What is the difference between the three services?',
-    answer: (
-      <>
-        A <strong>Landing Page</strong> is a single, focused page built around one offer or one
-        action. A <strong>One-Page Website</strong> is still one page, but it carries several
-        sections — an introduction, services, pricing, contact — on one continuous scroll. A{' '}
-        <strong>Multi-Page Website</strong> splits that content across separate pages connected by
-        a shared navigation.
-      </>
-    ),
-  },
-  {
-    question: 'How do I choose which one suits me?',
-    answer: (
-      <>
-        Start from how much you need to say. If you have one thing to promote and one next step, a
-        landing page is usually enough. If the whole business needs explaining on one scroll, look at
-        the one-page website. If different parts of the business each need their own place — or the
-        content will keep growing — the multi-page option fits best. If you are unsure, describe your
-        situation in the form and we can talk it through before you commit.
-      </>
-    ),
-  },
-  {
-    question: 'How do I submit my website requirements?',
-    answer: (
-      <>
-        Use the form on the <Link to="/contact">contact page</Link>: your name, email, phone or
-        WhatsApp number, the service you are interested in, and a description of what you need. You
-        can also send the same details on WhatsApp — whichever is easier. The form stores your inquiry
-        so it can be read and answered.
-      </>
-    ),
-  },
-  {
-    question: 'Do you provide the domain and hosting?',
-    answer: (
-      <>
-        Yes — a <strong>free domain and free hosting</strong> come with every package, at no extra
-        charge. What we do not do is buy or set up <strong>paid</strong> hosting plans or{' '}
-        <strong>paid</strong> domains: if you want a paid plan or an already-purchased domain
-        connected, that is a separate arrangement we would have to agree first.
-      </>
-    ),
-  },
-  {
-    question: 'How is the pricing displayed?',
-    answer: (
-      <>
-        Every price is shown openly and exactly as listed:{' '}
-        {site.services.map((service, index) => (
-          <span key={service.id}>
-            {index > 0 ? (index === site.services.length - 1 ? ' and ' : ', ') : ''}
-            {service.name} {formatPrice(effectivePrice(service))}
-          </span>
-        ))}
-        , plus the registration fee shown on each package. A free domain and free hosting are part
-        of every package; paid hosting plans and paid domains are not provided or set up.
-      </>
-    ),
-  },
-  {
-    question: 'What is the 80% offer?',
-    answer: (
-      <>
-        The three packages are currently shown at 80% below their standard price — that is why the
-        discounted figure appears with the old price struck through next to it. The offer window runs
-        in a repeating 24-hour cycle, which is what the “Ends in” clock on each card counts down; when
-        it reaches zero the window starts again, so the discounted price stays available. The
-        registration fee ({site.services
-          .map((service) => `${service.name} ${formatPrice(service.registrationFee)}`)
-          .join(', ')}) is charged on top and is non-refundable.
-      </>
-    ),
-  },
-  {
-    question: 'Does submitting the form confirm an order?',
-    answer: (
-      <>
-        No. The form starts a conversation. Submitting it stores your requirements and lets us reply;
-        the project begins only after the details have been discussed and confirmed between you and
-        {' '}
-        {site.name}.
-      </>
-    ),
-  },
-  {
-    question: 'How do I contact the business?',
-    answer: (
-      <>
-        Email <a href={`mailto:${site.email}`} style={{ color: 'var(--lime)' }}>{site.email}</a> or message{' '}
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--lime)' }}>
-          WhatsApp {site.whatsapp.display}
-        </a>
-        . The WhatsApp button at the top and bottom of every page opens a message you can review
-        before sending — nothing is sent automatically.
-      </>
-    ),
-  },
+  { question: 'What is included in every plan?', answer: <>Desktop and mobile layouts, one revision round, an editable design file and exported images or PDF are included for the agreed scope.</> },
+  { question: 'How do the plans differ?', answer: <>Section Redesign covers one existing section. Landing Page covers one page with up to five content sections. One-Page Website covers one page with up to eight sections. Multi-Page covers up to five pages, each with up to six sections. Web App Interface covers up to five distinct app screens.</> },
+  { question: 'Do the plans include coding or publishing?', answer: <>No. These are design-only plans. Coding, publishing, domain or hosting setup, databases and functioning app features are not included.</> },
+  { question: 'How are fees calculated?', answer: <>Each plan shows its design price plus a separate, non-refundable registration fee, along with the total. Extra sections, pages, screens or revision rounds are quoted separately before work begins.</> },
+  { question: 'Does an inquiry confirm an order?', answer: <>No. An inquiry starts a conversation. Scope and details are discussed and confirmed before work begins.</> },
 ];
 
 const reasons = [
-  {
-    title: 'One page is often enough',
-    text: 'Not every business needs a large site. A focused page that answers the obvious questions can do the job better than a bigger site nobody reads.',
-  },
-  {
-    title: 'Structure that follows your content',
-    text: 'The service you choose is the one that matches how much you actually need to say — not the largest package available.',
-  },
-  {
-    title: 'Readable on a phone first',
-    text: 'Most visitors arrive on a small screen. Layouts are built so text, buttons and forms stay usable at that size.',
-  },
-  {
-    title: 'Free domain and hosting included',
-    text: 'A free domain and free hosting come with the build. Paid hosting plans and paid domains are not provided or set up.',
-  },
-  {
-    title: 'Small, clear next steps',
-    text: 'Pick a service, describe what you need, discuss the details. No account to create and no hidden form fields.',
-  },
+  { title: 'Define the scope', text: 'Choose a section, page, multi-page website or app interface, with clear limits for each plan.' },
+  { title: 'Design for two layouts', text: 'Each plan includes desktop and mobile layouts for the agreed scope.' },
+  { title: 'Review and revise', text: 'One revision round is included: send one consolidated list of changes to the agreed design.' },
+  { title: 'Receive design files', text: 'Receive an editable design file and exported images or a PDF.' },
 ];
 
 const chapters: RailItem[] = [
   { id: 'first-impressions', index: '01', label: 'First impressions' },
-  { id: 'services', index: '02', label: 'Choose your website' },
+  { id: 'services', index: '02', label: 'Choose your design' },
   { id: 'possibilities', index: '03', label: 'Website possibilities' },
   { id: 'pricing', index: '04', label: 'Clear pricing' },
   { id: 'conversation', index: '05', label: 'Start a conversation' },
@@ -157,8 +46,8 @@ const chapters: RailItem[] = [
 
 export function Home() {
   usePageMeta(
-    'Webent — Landing pages, one-page and multi-page websites',
-    'Webent designs and builds landing pages, one-page websites and multi-page websites. Prices stated up front: PKR 3,000, PKR 4,000 and PKR 10,000.',
+    'Webent — Website and web app design',
+    'Website design and redesign, from individual sections to web app interfaces. Explore five clearly scoped design plans.',
     '/'
   );
   useReveal();
@@ -194,8 +83,8 @@ export function Home() {
         <div className="arrival__inner">
           <div className="arrival__top">
             <span className="mono-label arrival__label">Room 00 — arrival</span>
-            <span className="mono-label arrival__top-mid">Webent · website studio</span>
-            <span className="mono-label">PKR 3,000 → 10,000</span>
+            <span className="mono-label arrival__top-mid">Webent · design studio</span>
+            <span className="mono-label">Design from PKR 1,111 + registration</span>
           </div>
 
           <div className="arrival__main">
@@ -211,7 +100,7 @@ export function Home() {
                 ]}
               />
               <p className="arrival__lede">
-                Landing pages, one-page and multi-page websites for small businesses.
+                Website design, redesign and web app interfaces — with clear scope and prices.
               </p>
               <div className="arrival__actions">
                 <Link className="btn btn--lime" to="/pricing">
@@ -232,7 +121,7 @@ export function Home() {
             <span className="arrival__cue" aria-hidden="true">
               <span />
             </span>
-            <span className="mono-label">Free domain · free hosting</span>
+            <span className="mono-label">Design only · desktop + mobile</span>
           </div>
         </div>
       </section>
@@ -243,7 +132,7 @@ export function Home() {
           <div className="sheet__head">
             <p className="mono-label">Fig. 01 — elevation</p>
             <p className="sheet__note">
-              A website is built like a building: structure first, then the finishes.
+              A design starts with structure, then takes shape through type, layout and detail.
             </p>
           </div>
           <DraftElevation />
@@ -270,11 +159,10 @@ export function Home() {
                 as="h2"
                 className="h2"
                 onScroll
-                segments={[{ text: 'A visitor decides' }, { text: 'quickly.', accent: true }]}
+                segments={[{ text: 'Design with a' }, { text: 'clear purpose.', accent: true }]}
               />
               <p className="body-copy" style={{ maxWidth: '32ch' }}>
-                The first screen decides whether someone stays. A clear headline and one obvious next
-                step do most of that work.
+                We design the visual layout, typography and content hierarchy around your agreed brief.
               </p>
               <Link className="link-arrow" to="/services">
                 Explore the services
@@ -315,19 +203,19 @@ export function Home() {
           <div className="section-head">
             <Reveal className="section-head__main">
               <p className="chapter__index">
-                <b>02</b> — Room two · Choose your website
+                <b>02</b> — Room two · Choose your design
               </p>
               <SplitWords
                 as="h2"
                 className="h2"
                 onScroll
                 style={{ marginTop: 14 }}
-                segments={[{ text: 'Three ways to' }, { text: 'begin.', ink: true }]}
+                segments={[{ text: 'Five ways to' }, { text: 'begin.', ink: true }]}
               />
             </Reveal>
             <Reveal delay={1}>
               <p className="body-copy" style={{ maxWidth: '30ch' }}>
-                Pick the shape that fits.
+                Choose the design scope that fits your project.
               </p>
             </Reveal>
           </div>
@@ -356,7 +244,7 @@ export function Home() {
             </Reveal>
             <Reveal delay={1}>
               <p className="body-copy" style={{ maxWidth: '30ch' }}>
-                Three layouts.
+                Three example website layouts — design previews, not live websites.
               </p>
             </Reveal>
           </div>
@@ -366,7 +254,7 @@ export function Home() {
               <div className="gallery__figure" data-reveal="wipe">
                 <LayoutDemo
                   variant="landing"
-                  caption={{ em: 'One purpose, one action', text: 'Landing page' }}
+                  caption={{ em: 'One purpose, one action', text: 'Landing page design' }}
                 />
               </div>
               <div>
@@ -379,7 +267,7 @@ export function Home() {
               <div className="gallery__figure" data-reveal="wipe">
                 <LayoutDemo
                   variant="one-page"
-                  caption={{ em: 'A full story, one scroll', text: 'One-page website' }}
+                  caption={{ em: 'A full story, one scroll', text: 'One-page website design' }}
                 />
               </div>
               <div>
@@ -392,7 +280,7 @@ export function Home() {
               <div className="gallery__figure" data-reveal="wipe">
                 <LayoutDemo
                   variant="multi-page"
-                  caption={{ em: 'Room for every part', text: 'Multi-page website' }}
+                  caption={{ em: 'Room for every part', text: 'Multi-page website design' }}
                 />
               </div>
               <div>
@@ -433,11 +321,11 @@ export function Home() {
             {[
               {
                 title: 'Select a service',
-                text: 'Pick the landing page, one-page site or multi-page site.',
+                text: 'Choose one of the five website or web app design plans.',
               },
               {
                 title: 'Share your requirements',
-                text: 'Send your details and a few sentences about the website.',
+                text: 'Send your details and describe the website or app design you need.',
               },
               {
                 title: 'Discuss and confirm',
@@ -458,7 +346,7 @@ export function Home() {
       </section>
 
       <PinnedStatement
-        lines={['Built like', 'it matters.']}
+        lines={['Designed with', 'intention.']}
         caption="Scroll — then read the price"
       />
 
@@ -569,7 +457,7 @@ export function Home() {
               <Reveal variant="scale">
                 <LayoutDemo
                   variant="one-page"
-                  caption={{ em: 'The form on the contact page', text: 'Stores your inquiry' }}
+                  caption={{ em: 'The form on the contact page', text: 'Send a design inquiry' }}
                 />
               </Reveal>
             </div>
@@ -585,7 +473,7 @@ export function Home() {
                 segments={[{ text: 'Tell us what the page has to' }, { text: 'do.', accent: true }]}
               />
               <p className="body-copy" style={{ maxWidth: '32ch' }}>
-                A few sentences about the business and what a visitor should be able to do.
+                Describe the business, the design you need and the scope you have in mind.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <Link className="btn btn--lime" to="/contact">

@@ -11,7 +11,7 @@ import { SplitWords } from '../components/SplitWords';
 export function Contact() {
   usePageMeta(
     'Contact — send your website requirements',
-    'Send your website requirements to Webent: choose a service, describe the project and include your email or WhatsApp number. Or message directly on WhatsApp.',
+    'Send your website or web app design requirements to Webent. Choose a plan and include your email or WhatsApp number.',
     '/contact'
   );
   useReveal();
@@ -36,7 +36,7 @@ export function Contact() {
               as="h1"
               className="display display--sm"
               delay={120}
-              segments={[{ text: 'Say what the page' }, { text: 'has to do.', accent: true }]}
+              segments={[{ text: 'Tell us about your' }, { text: 'design.', accent: true }]}
             />
             <p className="lead">Prefer to talk? Email or WhatsApp works just as well.</p>
             {selected ? (
@@ -95,7 +95,7 @@ export function Contact() {
                 <h2 className="contact-card__title">What happens next</h2>
                 <ol style={{ display: 'grid', gap: 14 }}>
                   {[
-                    'Your inquiry is sent to Webent for review.',
+                    'Your design inquiry is sent to Webent for review.',
                     'It is read, along with the requirements you described.',
                     'You are contacted at the email or number you gave, to discuss the details.',
                   ].map((item, index) => (

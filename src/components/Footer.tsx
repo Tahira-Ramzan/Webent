@@ -43,13 +43,13 @@ export function Footer() {
       <div className="sheet-footer__frame">
         {/* ---- row 1: statement + directory + mark ---- */}
         <div className="sheet-footer__statement">
-          <p className="mono-label">webent — websites, built properly</p>
+          <p className="mono-label">webent — website &amp; web app design</p>
           <p className="sheet-footer__claim">
             A small studio for
             <br />
-            landing pages, one-page
+            website design, redesign
             <br />
-            and multi-page sites.
+            and web app interfaces.
           </p>
         </div>
 
@@ -140,10 +140,9 @@ export function Footer() {
         <p>
           © {year} {site.name}. All rights reserved.
         </p>
-        <p className="sheet-footer__bar-mid">Designed &amp; built by webent</p>
+        <p className="sheet-footer__bar-mid">Designed by webent</p>
         <nav aria-label="Footer utility">
           <Link to="/contact">Contact</Link>
-          <Link to="/admin">Owner login</Link>
         </nav>
       </div>
     </footer>

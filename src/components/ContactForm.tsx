@@ -314,7 +314,7 @@ export function ContactForm() {
             </p>
           ) : (
             <p className="field__hint" id="requirements-hint">
-              A few sentences are enough to start. Minimum 20 characters.
+              Describe the website or app design you need. Minimum 20 characters.
             </p>
           )}
           <p className="field__counter" aria-hidden="true">

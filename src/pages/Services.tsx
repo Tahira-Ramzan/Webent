@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { effectivePrice, formatPrice, inquiryPath, site, whatsappLink } from '../config/site';
+import { ScopeTerms } from '../components/ScopeTerms';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { LayoutDemo } from '../components/LayoutDemo';
@@ -8,28 +9,10 @@ import { Reveal } from '../components/Reveal';
 import { ArrowUpRight, ArrowRight, WhatsAppIcon } from '../components/Icons';
 import { SplitWords } from '../components/SplitWords';
 
-const details: Record<string, string[]> = {
-  'landing-page': [
-    'One page built around a single offer, announcement or action.',
-    'Written to be read top to bottom without detours.',
-    'A clear way for a visitor to reply or get in touch.',
-  ],
-  'one-page-website': [
-    'One scrolling page split into sections such as introduction, services and contact.',
-    'Navigation that moves within the same page.',
-    'A complete overview without extra pages to maintain.',
-  ],
-  'multi-page-website': [
-    'Separate pages for separate subjects, connected by one navigation.',
-    'Room for content that keeps growing.',
-    'A structure that stays readable as pages are added.',
-  ],
-};
-
 export function Services() {
   usePageMeta(
-    'Services — landing pages, one-page and multi-page websites',
-    'What each Webent service is for: a focused landing page, a single-scroll one-page website, or a multi-page website with its own navigation.',
+    'Services — website and web app design',
+    'Compare five design and redesign services, from a single website section to web app interfaces.',
     '/services'
   );
   useReveal();
@@ -52,11 +35,11 @@ export function Services() {
               className="display display--sm"
               delay={120}
               segments={[
-                { text: 'Three services.' },
+                { text: 'Five design plans.' },
                 { text: 'One decision.', accent: true },
               ]}
             />
-            <p className="lead">A different amount of room for the same goal. Prices are listed with each one.</p>
+            <p className="lead">Clear design limits for websites and web app interfaces. Prices and registration fees are listed with each plan.</p>
           </div>
         </div>
       </section>
@@ -67,6 +50,8 @@ export function Services() {
             <Included className="included--section" compact />
           </Reveal>
 
+          <ScopeTerms />
+
           {site.services.map((service, index) => (
             <div
               className={`service-block ${index % 2 === 1 ? 'service-block--flip' : ''}`}
@@ -76,7 +61,7 @@ export function Services() {
               <Reveal className="service-block__media" variant="scale">
                 <LayoutDemo
                   variant={service.visual}
-                  caption={{ em: service.name, text: 'Interactive layout demo' }}
+                  caption={{ em: service.name, text: 'Illustrative layout preview' }}
                 />
               </Reveal>
 
@@ -90,17 +75,11 @@ export function Services() {
                 </p>
 
                 <ul className="spec-list">
-                  {(details[service.id] ?? []).map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
+                  <li>Desktop and mobile layouts for the agreed scope.</li>
+                  <li>One revision round and an editable design file.</li>
+                  <li>Design only; no coding or publishing.</li>
                 </ul>
-
-                <div className="service-block__price">
-                  <span className="price__currency">{site.currency}</span>
-                  <span className="price__amount">
-                    {new Intl.NumberFormat('en-US').format(effectivePrice(service))}
-                  </span>
-                </div>
+                <p className="body-copy">Design price: {formatPrice(effectivePrice(service))} + {formatPrice(service.registrationFee)} non-refundable registration fee. Total: {formatPrice(effectivePrice(service) + service.registrationFee)}.</p>
 
                 <div className="service-block__actions">
                   <Link className="btn btn--lime" to={inquiryPath(service.id)}>
@@ -149,8 +128,7 @@ export function Services() {
               </div>
             </div>
             <p className="body-copy" style={{ marginTop: 20, maxWidth: '56ch' }}>
-              Write what the business does and what a visitor should be able to do. The right service
-              is usually obvious from that description — and if it is not, we can work it out together.
+              Tell us what you need designed or redesigned, and how many sections, pages or screens are involved.
               Prices start at {site.services.length > 0 ? formatPrice(effectivePrice(site.services[0])) : ''}.
             </p>
           </Reveal>

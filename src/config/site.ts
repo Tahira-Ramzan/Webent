@@ -100,8 +100,8 @@ export function whatsappLink(serviceId?: string | null): string {
   const message = service
     ? `Hello ${site.name}, I am interested in your ${service.name} at ${formatPrice(
         service.price
-      )} plus the ${formatPrice(service.registrationFee)} registration fee. I would like to discuss my website requirements.`
-    : `Hello ${site.name}, I would like to discuss a website for my business.`;
+      )} plus the ${formatPrice(service.registrationFee)} registration fee. I would like to discuss my design requirements.`
+    : `Hello ${site.name}, I would like to discuss website or web app design for my business.`;
   return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
 }
 

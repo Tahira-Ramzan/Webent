@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../hooks/useMotion';
 
 const ITEMS = [
-  'Landing pages',
-  'One-page websites',
-  'Multi-page websites',
+  'Website design',
+  'Website redesign',
+  'Web app interfaces',
   'Clear pricing',
-  'Built for small businesses',
+  'Desktop and mobile layouts',
   'Start on WhatsApp',
 ];
 
@@ -70,7 +70,7 @@ export function Marquee() {
 
   return (
     <div className="marquee">
-      <p className="sr-only">Services: landing pages, one-page websites, multi-page websites.</p>
+      <p className="sr-only">Services: website design, redesign and web app interface design.</p>
       <div className="marquee__track" ref={trackRef}>
         {group}
         {group}

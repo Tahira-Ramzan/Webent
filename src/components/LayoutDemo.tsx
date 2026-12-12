@@ -155,7 +155,7 @@ export function LayoutDemo({ variant, className = '', caption, startMobile = fal
                     <div className="demo__cards">
                       {[
                         ['01', 'Who we are', 'Two lines of introduction.'],
-                        ['02', 'What we do', 'Three services, named.'],
+                        ['02', 'What we do', 'Design services, named.'],
                         ['03', 'Talk to us', 'Contact details and a form.'],
                       ].map(([num, title, text]) => (
                         <span className="demo__card" key={title}>

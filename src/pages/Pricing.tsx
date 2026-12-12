@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { formatPrice, site, whatsappLink } from '../config/site';
+import { site, whatsappLink } from '../config/site';
+import { ScopeTerms } from '../components/ScopeTerms';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { Reveal } from '../components/Reveal';
@@ -9,55 +10,17 @@ import { Faq, type FaqEntry } from '../components/Faq';
 import { ArrowUpRight, WhatsAppIcon } from '../components/Icons';
 import { SplitWords } from '../components/SplitWords';
 
-const [landing, onePage, multiPage] = site.services;
-
 const faqs: FaqEntry[] = [
-  {
-    question: 'Are these one-time prices?',
-    answer: (
-      <>
-        Each price is the published price for that service, shown in {site.currency}. The site does
-        not advertise a subscription, an instalment plan or any recurring charge. If something about
-        the arrangement needs clarifying, ask before you commit.
-      </>
-    ),
-  },
-  {
-    question: 'Why is the multi-page website more expensive?',
-    answer: (
-      <>
-        It covers more pages and a shared navigation between them, so there is more structure to
-        design and build than a single page. The price reflects the scope of the service, not a
-        ranking of quality.
-      </>
-    ),
-  },
-  {
-    question: 'Is anything not included in the price?',
-    answer: (
-      <>
-        The published prices cover the service listed, and a free domain plus free hosting are part
-        of every package. What is not included: paid hosting plans, paid domains, extra pages or
-        content beyond the chosen service — anything like that is discussed and agreed separately
-        before work begins, so nothing arrives as a surprise later.
-      </>
-    ),
-  },
-  {
-    question: 'How do I pick a package?',
-    answer: (
-      <>
-        Use the select button on any card: it takes you to the contact form with that service already
-        chosen. You can change it in the dropdown before submitting.
-      </>
-    ),
-  },
+  { question: 'What do the prices include?', answer: <>Each plan includes desktop and mobile layouts for its stated scope, one revision round, an editable design file and exported images or PDF. The separate registration fee is non-refundable.</> },
+  { question: 'Are coding and hosting included?', answer: <>No. These are design-only plans. Coding, publishing, domain or hosting setup, databases and functioning app features are not included.</> },
+  { question: 'What if I need more pages or revisions?', answer: <>Extra sections, pages, screens or revision rounds are quoted separately and agreed before work begins.</> },
+  { question: 'How do I choose a plan?', answer: <>Select a plan to open the contact form with it preselected. You can change your selection before submitting.</> },
 ];
 
 export function Pricing() {
   usePageMeta(
-    'Pricing — Landing Page PKR 3,000 · One-Page PKR 4,000 · Multi-Page PKR 10,000',
-    'Webent pricing: Landing Page PKR 3,000, One-Page Website PKR 4,000, Multi-Page Website PKR 10,000. Select a package to open the inquiry form.',
+    'Pricing — Five website and web app design plans',
+    'Compare design-only plans for sections, landing pages, websites and web app interfaces, with clear registration fees and totals.',
     '/pricing'
   );
   useReveal();
@@ -94,16 +57,8 @@ export function Pricing() {
 
           <Included className="included--section" />
 
-          <Reveal delay={2}>
-            <div className="pricing-note">
-              <span>
-                {landing.name} {formatPrice(landing.price)} · {onePage.name} {formatPrice(onePage.price)}{' '}
-                · {multiPage.name} {formatPrice(multiPage.price)}
-              </span>
-              <span>Submitting an inquiry does not confirm an order.</span>
-              <span>Details are agreed with you before any work starts.</span>
-            </div>
-          </Reveal>
+          <ScopeTerms />
+          <p className="body-copy" style={{ marginTop: 24 }}>Submitting an inquiry does not confirm an order. Details are agreed before work starts.</p>
         </div>
       </section>
 
@@ -122,8 +77,7 @@ export function Pricing() {
             </Reveal>
             <Reveal delay={1}>
               <p className="body-copy" style={{ maxWidth: '34ch' }}>
-                Answering these two questions usually settles it: how much do you need to say, and
-                does it need more than one page?
+                Compare the number of sections, pages or app screens you need designed.
               </p>
             </Reveal>
           </div>

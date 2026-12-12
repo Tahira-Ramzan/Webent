@@ -30,6 +30,7 @@ export function PriceBlock({ service, countUp = false, className = '' }: Props) 
         </p>
       ) : null}
 
+      <p className="mono-label">Design price</p>
       <p className="price-block__row">
         <span className="price-block__now">
           <span className="price__currency">{formatPrice(charge).split(' ')[0]}</span>

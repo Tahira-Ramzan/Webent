@@ -24,10 +24,30 @@ test('forwards contact details and only reports success on provider acceptance',
     const response = await worker.fetch(request(), env);
     assert.equal(response.status, 201); assert.equal((await response.json()).ok, true);
     assert.equal(sent.email, valid.email); assert.equal(sent.phone, valid.phone);
-    assert.equal(sent.message, valid.requirements); assert.equal(sent.service, 'Landing Page');
+    assert.equal(sent.message, valid.requirements); assert.equal(sent.service, 'Landing Page Design');
     globalThis.fetch = async () => Response.json({ success: false }, { status: 400 });
     assert.equal((await worker.fetch(request(), env)).status, 502);
     globalThis.fetch = async () => { throw new Error('offline'); };
     assert.equal((await worker.fetch(request(), env)).status, 502);
+  } finally { globalThis.fetch = original; }
+});
+
+
+test('accepts all five design plans and forwards the selected name', async () => {
+  const original = globalThis.fetch;
+  let sent;
+  globalThis.fetch = async (_url, options) => { sent = JSON.parse(options.body); return Response.json({ success: true }); };
+  try {
+    for (const [serviceId, name] of [
+      ['section-redesign', 'Section Redesign'],
+      ['landing-page', 'Landing Page Design'],
+      ['one-page-website', 'One-Page Website Design'],
+      ['multi-page-website', 'Multi-Page Website Design'],
+      ['web-app-design', 'Web App Interface Design'],
+    ]) {
+      const response = await worker.fetch(request({ ...valid, serviceId }), env);
+      assert.equal(response.status, 201);
+      assert.equal(sent.service, name);
+    }
   } finally { globalThis.fetch = original; }
 });

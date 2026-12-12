@@ -7123,3 +7123,9 @@ html {
   top: 50%;
   transform: translateY(-50%);
 }
+
+/* Design-plan scope and boundaries */
+.scope-terms { margin: 32px 0; padding: clamp(24px, 4vw, 40px); border: 1px solid rgba(244,247,248,.16); border-radius: 18px; background: rgba(255,255,255,.035); }
+.scope-terms h2 { margin: 10px 0 20px; }
+.scope-terms ul { display: grid; gap: 12px; padding-left: 1.2em; list-style: disc; color: var(--on-dark-mute); line-height: 1.65; }
+.scope-terms strong { color: var(--on-dark); }
