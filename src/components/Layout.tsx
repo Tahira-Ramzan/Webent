@@ -3,7 +3,6 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { whatsappLink } from '../config/site';
-import { ScrollProgress } from './ScrollProgress';
 import { CursorCompanion } from './CursorCompanion';
 import { WhatsAppIcon } from './Icons';
 import { scrollToElement, scrollToPosition, useSmoothScroll } from '../hooks/useSmoothScroll';
@@ -70,7 +69,6 @@ export function Layout() {
         Skip to content
       </a>
       <ScrollToTop />
-      <ScrollProgress />
       <CursorCompanion />
       <Header />
       <main id="main" key={pathname} className="page-enter">

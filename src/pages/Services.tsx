@@ -46,11 +46,12 @@ export function Services() {
 
       <section className="section section--flush-top">
         <div className="shell">
-          <Reveal>
+          <Reveal className="mobile-simplify-hide">
             <Included className="included--section" compact />
           </Reveal>
 
-          <ScopeTerms />
+          <div className="mobile-simplify-hide"><ScopeTerms /></div>
+          <p className="mobile-scope-link">All plans are design-only. <Link to="/pricing#design-scope">See what is included and excluded.</Link></p>
 
           {site.services.map((service, index) => (
             <div
@@ -58,7 +59,7 @@ export function Services() {
               key={service.id}
               id={service.id}
             >
-              <Reveal className="service-block__media" variant="scale">
+              <Reveal className="service-block__media mobile-simplify-hide" variant="scale">
                 <LayoutDemo
                   variant={service.visual}
                   caption={{ em: service.name, text: 'Illustrative layout preview' }}
@@ -74,7 +75,7 @@ export function Services() {
                   {service.description}
                 </p>
 
-                <ul className="spec-list">
+                <ul className="spec-list mobile-simplify-hide">
                   <li>Desktop and mobile layouts for the agreed scope.</li>
                   <li>One revision round and an editable design file.</li>
                   <li>Design only; no coding or publishing.</li>
@@ -102,7 +103,7 @@ export function Services() {
         </div>
       </section>
 
-      <section className="section section--paper section--tight">
+      <section className="section section--paper section--tight mobile-simplify-hide">
         <div className="shell">
           <Reveal>
             <div className="section-head" style={{ marginBottom: 0 }}>

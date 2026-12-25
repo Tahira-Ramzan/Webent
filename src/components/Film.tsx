@@ -44,17 +44,26 @@ export function Film({ mode = 'scroll', className = '' }: Props) {
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let redrawAfterResize: (() => void) | undefined;
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      // The element may start hidden or have zero dimensions during a layout change.
+      // ResizeObserver will try again as soon as it has a usable size.
+      if (rect.width < 1 || rect.height < 1) return;
+      const nextDpr = Math.min(2, window.devicePixelRatio || 1);
+      const pixelWidth = Math.round(rect.width * nextDpr);
+      const pixelHeight = Math.round(rect.height * nextDpr);
+      if (canvas.width === pixelWidth && canvas.height === pixelHeight && width === rect.width && height === rect.height) return;
+      dpr = nextDpr;
       width = rect.width;
       height = rect.height;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAfterResize?.();
     };
     resize();
 
@@ -106,7 +115,7 @@ export function Film({ mode = 'scroll', className = '' }: Props) {
       // a touch above centre: the caption owns the bottom of the frame
       const cy = height * (mode === 'hero' ? 0.5 : 0.46);
       // phones get a smaller body so the drawing never leaves the frame
-      const fit = width < 620 ? 0.272 : 0.315;
+      const fit = width < 620 ? 0.30 : 0.315;
       const base = Math.min(width, height) * (mode === 'hero' ? 0.34 : fit) * zoom;
 
       ctx.clearRect(0, 0, width, height);
@@ -161,8 +170,9 @@ export function Film({ mode = 'scroll', className = '' }: Props) {
         for (let i = 0; i < projected.length; i += 1) {
           const pt = projected[i];
           if (!Number.isFinite(pt.x) || !Number.isFinite(pt.y)) continue;
-          const size = 1.1 + pt.d * 1.9;
-          const bright = Math.min(1, Math.max(0.14, (pt.d - 0.42) * 1.5)) * alpha;
+          const phoneFilm = mode === 'scroll' && width < 620;
+          const size = (phoneFilm ? 1.5 : 1.1) + pt.d * 1.9;
+          const bright = Math.min(1, Math.max(phoneFilm ? 0.3 : 0.14, (pt.d - 0.42) * 1.5)) * alpha;
           ctx.fillStyle = i % 17 === 0 ? PAPER : `rgba(176, 234, 72, ${bright.toFixed(3)})`;
           ctx.fillRect(pt.x - size / 2, pt.y - size / 2, size, size);
         }
@@ -192,16 +202,18 @@ export function Film({ mode = 'scroll', className = '' }: Props) {
       }
       if (barRef.current) barRef.current.style.transform = `scaleX(${(mode === 'hero' ? 0 : p).toFixed(4)})`;
 
-      frame = requestAnimationFrame(draw);
+      if (!still) frame = requestAnimationFrame(draw);
     };
 
+    redrawAfterResize = () => {
+      if (still && !frame) frame = requestAnimationFrame(draw);
+    };
     frame = requestAnimationFrame(draw);
-    if (still) {
-      // one composed frame, no loop
-    }
-
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize);
+    observer?.observe(wrap);
     window.addEventListener('resize', resize);
     return () => {
+      observer?.disconnect();
       window.removeEventListener('resize', resize);
       if (frame) cancelAnimationFrame(frame);
     };

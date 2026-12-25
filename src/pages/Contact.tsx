@@ -50,7 +50,7 @@ export function Contact() {
 
       <section className="section section--flush-top" id="form">
         <div className="shell">
-          <Included className="included--section" compact />
+          <div className="mobile-simplify-hide"><Included className="included--section" compact /></div>
 
           <div className="contact-grid">
             <Reveal>
@@ -91,7 +91,7 @@ export function Contact() {
                 </a>
               </div>
 
-              <div className="contact-card">
+              <div className="contact-card mobile-simplify-hide">
                 <h2 className="contact-card__title">What happens next</h2>
                 <ol style={{ display: 'grid', gap: 14 }}>
                   {[
@@ -113,7 +113,7 @@ export function Contact() {
                 </p>
               </div>
 
-              <div className="contact-card">
+              <div className="contact-card mobile-simplify-hide">
                 <h2 className="contact-card__title">Services</h2>
                 <ul style={{ display: 'grid', gap: 8, fontSize: '0.9rem' }}>
                   {site.services.map((service) => (

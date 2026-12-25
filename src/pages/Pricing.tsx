@@ -55,14 +55,14 @@ export function Pricing() {
         <div className="shell">
           <PricingCarousel />
 
-          <Included className="included--section" />
+          <div className="mobile-simplify-hide"><Included className="included--section" /></div>
 
           <ScopeTerms />
           <p className="body-copy" style={{ marginTop: 24 }}>Submitting an inquiry does not confirm an order. Details are agreed before work starts.</p>
         </div>
       </section>
 
-      <section className="section section--paper section--tight">
+      <section className="section section--paper section--tight mobile-simplify-hide">
         <div className="shell">
           <div className="section-head">
             <Reveal className="section-head__main">

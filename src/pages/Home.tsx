@@ -81,12 +81,6 @@ export function Home() {
         <Film mode="hero" className="arrival__film" />
 
         <div className="arrival__inner">
-          <div className="arrival__top">
-            <span className="mono-label arrival__label">Room 00 — arrival</span>
-            <span className="mono-label arrival__top-mid">Webent · design studio</span>
-            <span className="mono-label">Design from PKR 1,111 + registration</span>
-          </div>
-
           <div className="arrival__main">
             <div className="arrival__type">
               <SplitWords
@@ -127,7 +121,7 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------- THE SHEET (PAPER) */}
-      <section className="sheet" aria-label="A website drawn as an elevation">
+      <section className="sheet mobile-simplify-hide" aria-label="A website drawn as an elevation">
         <div className="sheet__frame">
           <div className="sheet__head">
             <p className="mono-label">Fig. 01 — elevation</p>
@@ -145,10 +139,10 @@ export function Home() {
 
       <ChapterRail items={chapters} />
 
-      <Marquee />
+      <div className="mobile-simplify-hide"><Marquee /></div>
 
       {/* ------------------------------------------------------- CH01 · DARK */}
-      <section className="section" id="first-impressions">
+      <section className="section mobile-simplify-hide" id="first-impressions">
         <div className="shell">
           <div className="chapter chapter--single">
             <Reveal className="chapter__aside">
@@ -195,10 +189,10 @@ export function Home() {
         </div>
       </section>
 
-      <ArrowDivider label="Chapter 02" />
+      <ArrowDivider className="mobile-simplify-hide" label="Chapter 02" />
 
       {/* ------------------------------------------- CH02 · SERVICES (PAPER) */}
-      <section className="section section--paper" id="services">
+      <section className="section section--paper mobile-simplify-hide" id="services">
         <div className="shell">
           <div className="section-head">
             <Reveal className="section-head__main">
@@ -227,7 +221,7 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------ CH03 · POSSIBILITIES */}
-      <section className="section" id="possibilities">
+      <section className="section mobile-simplify-hide" id="possibilities">
         <div className="shell">
           <div className="section-head">
             <Reveal className="section-head__main">
@@ -299,10 +293,10 @@ export function Home() {
         <Film mode="scroll" />
       </section>
 
-      <ArrowDivider label="How it works" flip />
+      <ArrowDivider className="mobile-simplify-hide" label="How it works" flip />
 
       {/* ------------------------------------------- HOW IT WORKS (PAPER) */}
-      <section className="section section--lime" id="how-it-works">
+      <section className="section section--lime mobile-simplify-hide" id="how-it-works">
         <div className="shell">
           <div className="section-head">
             <Reveal className="section-head__main">
@@ -370,14 +364,14 @@ export function Home() {
 
           <PricingCarousel />
 
-          <Included className="included--section" />
+          <div className="mobile-simplify-hide"><Included className="included--section" /></div>
 
 
         </div>
       </section>
 
       {/* ---------------------------------------------------- WHY (PAPER) */}
-      <section className="section section--paper" id="why">
+      <section className="section section--paper mobile-simplify-hide" id="why">
         <div className="shell">
           <div className="split">
             <Reveal className="split__content">
@@ -416,7 +410,7 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------------------- FAQ */}
-      <section className="section" id="faq">
+      <section className="section mobile-simplify-hide" id="faq">
         <div className="shell">
           <div className="faq-room">
             <Reveal className="faq-room__aside">
@@ -450,7 +444,7 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------- CH05 · CONVERSATION */}
-      <section className="section section--ink-2" id="conversation">
+      <section className="section section--ink-2 mobile-simplify-hide" id="conversation">
         <div className="shell">
           <div className="chapter chapter--reverse">
             <div className="chapter__body">
